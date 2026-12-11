@@ -50,6 +50,16 @@ function refresh() {
 inputFields.forEach(field => field.addEventListener("input", refresh));
 refresh();
 
+const channelLinks = new Map([
+  ["linkedin", "https://gum.co/u/ge3zprec"],
+  ["mda", "https://gum.co/u/f7zabtno"],
+  ["chileemprendimientos", "https://gum.co/u/x2ofpvmc"]
+]);
+const channel = new URLSearchParams(location.search).get("canal");
+if (channelLinks.has(channel)) {
+  document.querySelector('a[href*="talcrafter.gumroad.com"]').href = channelLinks.get(channel);
+}
+
 async function countVisitor() {
   if (location.origin !== "https://talcaldeg.github.io" || document.visibilityState !== "visible") return;
   try {
