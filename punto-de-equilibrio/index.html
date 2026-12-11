@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es-CL">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Punto de equilibrio mensual</title>
@@ -18,6 +18,7 @@
 <small>El cálculo supone un solo producto o servicio, con precio y costo unitario constantes. Usa montos sin IVA cuando corresponda. El resultado mensual considera solo los costos ingresados.</small>
 <section style="margin-top:24px"><h2>¿Te alcanzará la caja ese mes?</h2><p>Una venta puede cubrir sus costos aunque el cliente pague después. Proyecta tus cobros y pagos con la plantilla de flujo de caja para pymes.</p>
 <a href="https://talcrafter.gumroad.com/l/flujo-caja-pyme?utm_source=calculadora&amp;utm_medium=referido&amp;utm_campaign=punto_equilibrio">Ver plantilla en Gumroad</a></section>
+<p><small>Para medir el uso de esta herramienta, guardamos un identificador aleatorio en este navegador. Las cifras que ingresas se calculan en tu dispositivo.</small></p>
 </main><script>
 const inputFields = Array.from(document.querySelectorAll("input"));
 const number = new Intl.NumberFormat("es-CL");
@@ -48,4 +49,27 @@ function refresh() {
 }
 inputFields.forEach(field => field.addEventListener("input", refresh));
 refresh();
+
+async function countVisitor() {
+  if (location.origin !== "https://talcaldeg.github.io" || document.visibilityState !== "visible") return;
+  try {
+    const key = "punto-equilibrio.visita.v1";
+    const stored = localStorage.getItem(key);
+    if (stored?.startsWith("registrada:")) return;
+    const id = stored || crypto.randomUUID();
+    localStorage.setItem(key, id);
+    const response = await fetch("https://calculadora-pyme-visitas.solitary-block-6684.workers.dev/visita", {
+      method: "POST", body: id, keepalive: true, credentials: "omit", referrerPolicy: "no-referrer"
+    });
+    if (response.ok) localStorage.setItem(key, "registrada:" + id);
+  } catch {
+    // La calculadora funciona aunque el navegador bloquee la medición.
+  }
+}
+function registerVisit() {
+  if (navigator.locks) navigator.locks.request("punto-equilibrio.visita", countVisitor).catch(() => {});
+  else countVisitor();
+}
+registerVisit();
+document.addEventListener("visibilitychange", registerVisit);
 </script></html>
