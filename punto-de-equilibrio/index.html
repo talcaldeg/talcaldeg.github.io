@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es-CL">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punto de equilibrio mensual</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#183e35;font:16px/1.5 "Segoe UI",sans-serif}main{max-width:960px;margin:6vh auto;padding:24px}h1{font:normal clamp(36px,6vw,62px)/1.05 Georgia,serif;margin:0 0 12px}h2{font-size:20px;margin:0 0 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0}section{background:white;border-radius:14px;padding:26px}label{display:block;margin:14px 0 4px}input{width:100%;font:inherit;color:inherit;border:1px solid #75958b;border-radius:6px;padding:9px}.result{color:white;background:#174a40}.result strong{display:block;font:normal 44px Georgia,serif;margin:24px 0 8px}a{display:inline-block;background:#174a40;border-radius:6px;color:white;padding:10px 15px}small{display:block;color:#4b615c}@media(max-width:680px){.grid{grid-template-columns:1fr}main{margin:0 auto;padding:20px}.result strong{margin-top:12px}}
+</style>
+<main>
+<h1>Punto de equilibrio mensual</h1>
+<p>¿Cuántas unidades tienes que vender para cubrir tus costos? Reemplaza el ejemplo con las cifras de tu negocio en pesos chilenos.</p>
+<div class="grid"><section><h2>Tus cifras</h2>
+<label for="price">Precio de venta por unidad ($)</label><input id="price" type="number" min="0" step="1" value="10000">
+<label for="cost">Costo variable por unidad ($)</label><input id="cost" type="number" min="0" step="1" value="6000">
+<small>Incluye materiales, empaque y comisiones por venta.</small>
+<label for="fixed">Costos fijos del mes ($)</label><input id="fixed" type="number" min="0" step="1" value="240000">
+<label for="units">Unidades que esperas vender este mes</label><input id="units" type="number" min="0" step="1" value="80">
+</section><section class="result" aria-live="polite"><h2>Para cubrir tus costos</h2><strong id="threshold"></strong><p id="margin"></p><p id="scenario"></p></section></div>
+<small>El cálculo supone un solo producto o servicio, con precio y costo unitario constantes. Usa montos sin IVA cuando corresponda. El resultado mensual considera solo los costos ingresados.</small>
+<section style="margin-top:24px"><h2>¿Te alcanzará la caja ese mes?</h2><p>Una venta puede cubrir sus costos aunque el cliente pague después. Proyecta tus cobros y pagos con la plantilla de flujo de caja para pymes.</p>
+<a href="https://talcrafter.gumroad.com/l/flujo-caja-pyme?utm_source=calculadora&amp;utm_medium=referido&amp;utm_campaign=punto_equilibrio">Ver plantilla en Gumroad</a></section>
+</main><script>
+const inputFields = Array.from(document.querySelectorAll("input"));
+const number = new Intl.NumberFormat("es-CL");
+const pesos = value => "$" + number.format(value);
+function calculate(price, cost, fixed, units) {
+  const contribution = price - cost;
+  const target = fixed === 0 ? 0 : contribution > 0 ? Math.ceil(fixed / contribution) : null;
+  return { contribution, target, result: units * contribution - fixed };
+}
+function refresh() {
+  const [headline, margin, scenario] = ["threshold","margin","scenario"].map(id => document.getElementById(id));
+  const values = inputFields.map(field => field.valueAsNumber);
+  if (values.some(value => !Number.isSafeInteger(value) || value < 0)) {
+    headline.textContent = "Revisa tus cifras";
+    margin.textContent = "Ingresa un número entero igual o mayor que cero en cada campo.";
+    scenario.textContent = "";
+    return;
+  }
+  const { contribution, target, result } = calculate(...values);
+  if (!Number.isSafeInteger(result) || !Number.isSafeInteger(values[3] * contribution)) {
+    headline.textContent = "Cifras fuera de rango";
+    margin.textContent = scenario.textContent = "";
+    return;
+  }
+  headline.textContent = target === null ? "Sin punto de equilibrio" : number.format(target) + (target === 1 ? " unidad" : " unidades");
+  margin.textContent = contribution < 0 ? "Cada venta aumenta la pérdida en " + pesos(-contribution) + "." : contribution === 0 ? "Cada venta cubre exactamente su costo variable." : "Cada venta aporta " + pesos(contribution) + " para cubrir los costos fijos y luego generar utilidad.";
+  scenario.textContent = "Si vendes " + number.format(values[3]) + " unidades este mes, " + (result === 0 ? "quedas en equilibrio." : "tu " + (result > 0 ? "utilidad" : "pérdida") + " estimada es de " + pesos(Math.abs(result)) + ".");
+}
+inputFields.forEach(field => field.addEventListener("input", refresh));
+refresh();
+</script></html>
