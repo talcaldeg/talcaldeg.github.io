@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soluciones para empresas · Tomás Alcalde</title>
+<meta name="description" content="Desarrollo web, automatización, BI e inteligencia artificial para empresas. Conoce mi experiencia y solicita un diagnóstico inicial gratuito.">
+<link rel="icon" href="favicon.svg"><style>
+
+  :root{
+    --bg:#0f1b2d; --bg2:#13233b; --card:#17293f; --line:#26405e;
+    --ink:#eaf1f9; --muted:#9db2ca; --teal:#2dd4bf; --teal2:#5e7fb8;
+    --accent:#2dd4bf; --chip:#1d3350;
+  }
+  
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px; margin:0 auto; padding:0 22px}
+
+  /* top bar */
+  .top{position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--bg) 88%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
+  .brand{font-weight:700; letter-spacing:.2px}
+  .lang{display:flex; gap:4px; background:var(--chip); border:1px solid var(--line); border-radius:999px; padding:3px}
+  .lang button{border:0; background:transparent; color:var(--muted); font-weight:600; font-size:13px; padding:5px 12px; border-radius:999px; cursor:pointer}
+  .lang button.on{background:var(--accent); color:#04121f}
+
+  /* hero */
+  header.hero{padding:56px 0 34px; background:linear-gradient(180deg,var(--bg2),var(--bg))}
+  .eyebrow{color:var(--teal); font-weight:700; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; margin:0 0 10px}
+  .hero-in{display:flex; align-items:center; gap:34px}
+  .avatar{width:148px; height:148px; flex:none; border-radius:50%; object-fit:cover; border:3px solid var(--accent); box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  h1{font-size:clamp(32px,6vw,48px); line-height:1.1; margin:0 0 8px}
+  .subtitle{font-size:clamp(19px,3vw,24px); font-weight:600; line-height:1.3; margin:0 0 14px}
+  @media (max-width:640px){
+    .hero-in{flex-direction:column; align-items:flex-start; gap:20px}
+    .avatar{width:112px; height:112px}
+  }
+  .lede{font-size:clamp(16px,2.4vw,19px); color:var(--muted); max-width:620px; margin:0 0 22px}
+  .cta{display:flex; flex-wrap:wrap; gap:10px}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:10px; font-weight:600; font-size:14px; border:1px solid var(--line)}
+  .btn.primary{background:var(--accent); color:#04121f; border-color:transparent}
+  .btn.ghost{background:transparent; color:var(--ink)}
+
+  section{padding:34px 0; border-top:1px solid var(--line)}
+  h2{font-size:22px; margin:0 0 20px; display:flex; align-items:center; gap:10px}
+  h2::before{content:""; width:8px; height:22px; background:var(--accent); border-radius:3px; display:inline-block}
+
+  
+
+html{scroll-padding-top:72px;color-scheme:dark}body{overflow-wrap:break-word}
+.brand{color:var(--ink)}nav,.brand,.links,.row{display:flex;align-items:center;gap:16px}nav a{font-size:14px;color:var(--muted)}.brand>span{color:var(--muted);font-weight:400;font-size:14px;border-left:1px solid var(--line);padding-left:16px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn svg{width:17px}.btn:hover,.choice:hover{border-color:var(--teal);text-decoration:none;background:var(--chip)}.primary:hover{background:#5eead4}
+h1{letter-spacing:-1.1px}h2{line-height:1.35}h2:before{flex:none}h3,p{margin:0}h3{font-size:18px;line-height:1.35}p{color:var(--muted)}.subtitle{color:var(--ink)}
+.choices,.pair,.contact{display:grid;grid-template-columns:1fr 1fr;gap:14px}.choice,.box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px}
+.choice{text-align:left;display:grid;grid-template-columns:36px 1fr 18px;gap:10px;align-items:start;transition:.15s}
+.choice strong{font-size:17px;display:block;line-height:1.35;margin:0 0 6px}.choice small{font-size:15px;color:var(--muted);display:block;line-height:1.5}.choice svg{color:var(--teal);width:25px;height:25px}.choice svg:last-child{width:17px;color:var(--muted)}.choice[aria-pressed=true]{border-color:var(--teal);background:linear-gradient(120deg,#163642,var(--card))}
+#example{margin-top:20px;padding:24px}.pair{margin:16px 0}.pair>div{background:var(--bg);padding:16px;border-radius:10px}.pair b{display:block;margin-bottom:5px}.pair>div+div b,.num{color:var(--teal)}.pair p{font-size:15px}.row{flex-wrap:wrap;justify-content:space-between}.num{font-size:34px;font-weight:750;line-height:1.2}.slider{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:center}input{width:100%;accent-color:var(--teal);cursor:pointer}.fine,footer{font-size:13px;color:var(--muted)}.fine{margin-top:12px}
+.case{display:grid;grid-template-columns:185px 1fr;align-items:center;gap:24px}.case>div+div{border-left:1px solid var(--line);padding-left:24px}.case p,.contact p{margin:8px 0 12px}.contact{gap:32px}.contact h3{margin-bottom:6px}ol{padding:0;list-style:none;counter-reset:step;margin:0}li{counter-increment:step;position:relative;padding:0 0 16px 38px}li:before{content:'0' counter(step);position:absolute;left:0;color:var(--teal);font-weight:700}
+label{font-weight:600;font-size:14px}select,textarea{width:100%;background:var(--bg);border:1px solid #45617f;border-radius:8px;padding:10px;margin:5px 0 12px;font-size:16px}textarea{resize:vertical;min-height:84px}footer{padding:20px 0 36px;border-top:1px solid var(--line)}footer a{color:var(--muted)}:focus-visible{outline:3px solid #9bf9ee;outline-offset:3px}
+@media(max-width:720px){.choices,.pair,.contact,.case,.slider{grid-template-columns:1fr}.brand>span,nav a{display:none}.case>div+div{border:0;padding:0}.case{gap:10px}.choice{padding:16px;grid-template-columns:30px 1fr 18px}#example{padding:16px}.hero-in{flex-direction:column;align-items:start;gap:18px}.avatar{width:104px;height:104px}header.hero{padding:28px 0}.cta{gap:8px}.btn{padding:10px 12px}.wrap{padding:0 18px}section{padding:26px 0}.contact{gap:12px}.links{flex-wrap:wrap}.eyebrow{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="https://talcaldeg.github.io/">Tomás Alcalde<span><span data-trans>Empresas</span></span></a><nav><a href="#servicios"><span data-trans>Servicios</span></a><a href="#caso"><span data-trans>Experiencia</span></a><a href="#contacto"><span data-trans>Contacto</span></a><div class="lang"><button class="on" lang="es" aria-pressed="true" onclick="language(0)">ES</button><button lang="en" aria-pressed="false" onclick="language(1)">EN</button></div></nav></div></div>
+<header class="hero"><div class="wrap hero-in">
+<img class="avatar" width="148" height="148" src="tomas-alcalde-400.webp" alt="Tomás Alcalde">
+<div><p class="eyebrow"><span data-trans>Consultoría para empresas</span></p>
+<h1>Tomás Alcalde</h1>
+<p class="subtitle"><span data-trans>Menos trabajo manual, más tiempo para tus clientes.</span></p>
+<p class="lede"><span data-trans>Soy ingeniero civil industrial UC. Ayudo a empresas a recibir solicitudes de cotización más completas, automatizar tareas y tomar decisiones con datos.</span></p>
+<div class="cta"><a class="btn primary" href="#contacto"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6 8 7 8-7"/></svg><span data-trans>Diagnóstico gratuito</span></a><a class="btn ghost" href="#example"><span data-trans>Probar un ejemplo</span> ↓</a></div>
+</div></div></header>
+<main><section id="servicios"><div class="wrap">
+<h2><span data-trans>¿Cómo puedo ayudar a tu empresa?</span></h2>
+<div class="choices" id="choices"></div>
+<div class="box" id="example" tabindex="-1">
+<p class="eyebrow"><span data-trans>Simulación interactiva</span></p>
+<h3 id="exampleTitle"></h3>
+<div class="pair"><div><b><span data-trans>Antes</span></b><p id="before"></p></div><div><b><span data-trans>Con la mejora</span></b><p id="after"></p></div></div>
+<div class="slider"><div><label for="volume" id="units"></label><input id="volume" type="range" min="1" max="300" value="60"><label for="minutes" id="duration"></label><input id="minutes" type="range" min="1" max="60" value="10"></div><div aria-live="polite"><div class="num" id="result"></div><p><span data-trans>de ahorro mensual estimado</span></p></div></div>
+<p class="fine"><span data-trans>Ejemplo ilustrativo. Ajusta las cantidades según tu operación. El cálculo multiplica el volumen mensual por los minutos ahorrados en cada tarea.</span></p>
+</div></div></section>
+<section id="caso"><div class="wrap"><h2><span data-trans>Un caso de mi experiencia en logística</span></h2>
+<div class="case box"><div><div class="num">10 → 2 h</div><p><span data-trans>de trabajo por ciclo</span></p></div><div><h3><span data-trans>Formalización de ventas de exportación</span></h3>
+<p><span data-trans>Rediseñé el proceso de ventas de exportación a Europa. Al integrar SAP con los sistemas internos, el equipo dejó de ingresar dos veces los mismos datos y redujo en un 80 % el tiempo de trabajo por ciclo.</span></p>
+<a href="https://talcaldeg.github.io/"><span data-trans>Ver mi trayectoria y proyectos</span> ↗</a></div></div></div></section>
+<section id="contacto"><div class="wrap"><h2><span data-trans>Cuéntame qué quieres mejorar</span></h2><div class="contact">
+<div><ol><li><h3><span data-trans>Diagnóstico inicial gratuito</span></h3><p><span data-trans>Revisamos cómo trabaja tu equipo y dónde se pierde tiempo.</span></p></li><li><h3><span data-trans>Propuesta acotada</span></h3><p><span data-trans>Definimos qué probar primero, cuánto costaría y cómo medir el resultado.</span></p></li><li><h3><span data-trans>Prueba con tu equipo</span></h3><p><span data-trans>Si decides avanzar, probamos la solución en un proceso real antes de ampliarla.</span></p></li></ol>
+<a href="mailto:talcaldeg@gmail.com">talcaldeg@gmail.com</a></div>
+<form class="box" id="request"><label for="service"><span data-trans>Me interesa</span></label><select id="service"></select>
+<label for="need"><span data-trans>¿Qué tarea te quita más tiempo?</span></label><textarea id="need" maxlength="600"></textarea>
+<div class="cta"><button type="submit" class="btn primary"><span data-trans>Preparar correo</span> ↗</button><button type="button" id="copy" class="btn ghost"><span data-trans>Copiar texto</span></button></div>
+<p class="fine" id="notice" role="status"><span data-trans>Se abrirá tu aplicación de correo. Tú decides cuándo enviarlo.</span></p></form>
+</div></div></section></main>
+<footer><div class="wrap row">Tomás Alcalde · Santiago, Chile<div class="links"><a href="https://talcaldeg.github.io/"><span data-trans>Portafolio</span> ↗</a><a href="https://www.linkedin.com/in/tomas-alcalde-gdm">LinkedIn ↗</a></div></div></footer>
+<script>const translations=[["Empresas", "Business"], ["Servicios", "Services"], ["Experiencia", "Experience"], ["Contacto", "Contact"], ["Consultor\u00eda para empresas", "Business consulting"], ["Menos trabajo manual, m\u00e1s tiempo para tus clientes.", "Less manual work, more time for your customers."], ["Soy ingeniero civil industrial UC. Ayudo a empresas a recibir solicitudes de cotizaci\u00f3n m\u00e1s completas, automatizar tareas y tomar decisiones con datos.", "I\u2019m an industrial engineer from UC Chile. I help businesses collect better quote requests, automate tasks and make decisions with data."], ["Diagn\u00f3stico gratuito", "Free consultation"], ["Probar un ejemplo", "Try an example"], ["\u00bfC\u00f3mo puedo ayudar a tu empresa?", "How can I help your business?"], ["Simulaci\u00f3n interactiva", "Interactive example"], ["Antes", "Before"], ["Con la mejora", "After"], ["de ahorro mensual estimado", "estimated time saved per month"], ["Ejemplo ilustrativo. Ajusta las cantidades seg\u00fan tu operaci\u00f3n. El c\u00e1lculo multiplica el volumen mensual por los minutos ahorrados en cada tarea.", "Illustrative example. Adjust the monthly volume and minutes saved per task to estimate the total for your business."], ["Un caso de mi experiencia en log\u00edstica", "A project from my logistics career"], ["de trabajo por ciclo", "of work per cycle"], ["Formalizaci\u00f3n de ventas de exportaci\u00f3n", "Export sales processing"], ["Redise\u00f1\u00e9 el proceso de ventas de exportaci\u00f3n a Europa. Al integrar SAP con los sistemas internos, el equipo dej\u00f3 de ingresar dos veces los mismos datos y redujo en un 80 % el tiempo de trabajo por ciclo.", "I redesigned the export sales process for Europe. Integrating SAP with internal systems eliminated duplicate data entry and reduced work per cycle by 80%."], ["Ver mi trayectoria y proyectos", "See my background and projects"], ["Cu\u00e9ntame qu\u00e9 quieres mejorar", "What would you like to improve?"], ["Diagn\u00f3stico inicial gratuito", "Free initial consultation"], ["Revisamos c\u00f3mo trabaja tu equipo y d\u00f3nde se pierde tiempo.", "We look at your workflow and identify where time is lost."], ["Propuesta acotada", "A focused proposal"], ["Definimos qu\u00e9 probar primero, cu\u00e1nto costar\u00eda y c\u00f3mo medir el resultado.", "We agree on what to test first, the cost and how to measure results."], ["Prueba con tu equipo", "A pilot with your team"], ["Si decides avanzar, probamos la soluci\u00f3n en un proceso real antes de ampliarla.", "If you decide to proceed, we test the solution on a real workflow before expanding it."], ["Me interesa", "I\u2019m interested in"], ["\u00bfQu\u00e9 tarea te quita m\u00e1s tiempo?", "Which task takes the most time?"], ["Preparar correo", "Prepare email"], ["Copiar texto", "Copy text"], ["Se abrir\u00e1 tu aplicaci\u00f3n de correo. T\u00fa decides cu\u00e1ndo enviarlo.", "Your email app will open. You decide when to send it."], ["Portafolio", "Portfolio"]];
+const $=id=>document.getElementById(id);
+const services=[
+['M3 4h18v16H3z M3 9h18 M6 6.5h.1 M9 6.5h.1 M7 13h6 M7 16h10',60,10,
+['Desarrollo web','Recibe solicitudes de cotización con las medidas, cantidades y plazos que necesitas.','Cotizaciones de embalajes a medida','El cliente pide un precio por correo. Ventas tiene que preguntar por las medidas, la cantidad y el destino.','El formulario pide esos datos según el tipo de embalaje. Ventas recibe una solicitud lista para revisar.','Solicitudes al mes'],
+['Web development','Get quote requests with dimensions, quantities and deadlines included.','Custom packaging quotes','A customer asks for a price. Sales needs to follow up for sizes, quantities and destination.','The form asks for details based on packaging type. Sales gets a request ready for review.','Requests per month']],
+['M20 8a9 9 0 0 0-15-2L3 9 M3 4v5h5 M4 16a9 9 0 0 0 15 2l2-3 M21 20v-5h-5',120,6,
+['Automatización','Evita ingresar el mismo pedido en varias planillas y detecta datos faltantes.','Registro de pedidos','Operaciones copia cada pedido desde una planilla de ventas a otra de despacho.','Una integración traspasa los campos completos y deja para revisión solo las excepciones.','Pedidos al mes'],
+['Automation','Avoid entering orders in multiple sheets and flag missing details.','Order entry','Operations copies every order from sales into a dispatch spreadsheet.','An integration transfers complete orders and flags exceptions for review.','Orders per month']],
+['M3 3v18h18 M8 16v-5 M13 16V5 M18 16V9',20,35,
+['Inteligencia de negocios','Identifica pedidos atrasados y revisa márgenes por cliente en un tablero de Power BI.','Seguimiento diario de despachos','Cada mañana alguien cruza los archivos de pedidos y entregas para identificar atrasos.','Un tablero cruza ambos registros y muestra qué entregas requieren atención y quién las gestiona.','Informes al mes'],
+['Business intelligence','Track late orders and review customer margins in a Power BI dashboard.','Daily dispatch tracking','Every morning someone compares order and delivery files to identify delays.','A dashboard combines both sources and shows which deliveries need attention and who manages them.','Reports per month']],
+['M10 3l2.5 7L19 12.5 12.5 15 10 22l-2.5-7L1 12.5 7.5 10z M19 2v6 M16 5h6',90,5,
+['IA aplicada','Clasifica consultas y prepara borradores para que tu equipo los revise antes de enviarlos.','Atención de consultas comerciales','Una persona lee cada correo, identifica el servicio solicitado y redacta una respuesta desde cero.','La IA sugiere una categoría y prepara una respuesta. El equipo verifica los datos y decide qué enviar.','Consultas al mes'],
+['Applied AI','Sort inquiries and prepare draft replies for your team to review before sending.','Sales inquiries','Someone reads each email, identifies the service requested and writes a reply from scratch.','AI suggests a category and drafts a reply. Your team checks the details and decides what to send.','Inquiries per month']]
+];
+let lang=0,idx=0;
+const tr=(a,b)=>lang?b:a;
+function calc(){
+const a=+$('volume').value,b=+$('minutes').value;
+$('units').textContent=services[idx][3+lang][5]+' · '+a;
+$('duration').textContent=tr('Minutos ahorrados por tarea','Minutes saved per task')+' · '+b;
+$('result').textContent=(a*b>=60?Math.floor(a*b/60)+' h ':'')+(a*b%60?a*b%60+' min':'');
+}
+function choose(i,focus){
+idx=i;
+document.querySelectorAll('.choice').forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+const s=services[i],t=s[3+lang];
+$('service').value=i;
+$('exampleTitle').textContent=t[2];$('before').textContent=t[3];$('after').textContent=t[4];
+$('volume').value=s[1];$('minutes').value=s[2];calc();
+if(focus){$('example').focus({preventScroll:true});$('example').scrollIntoView({block:'center'})}
+}
+function language(l){
+lang=l;document.documentElement.lang=l?'en':'es';
+document.title=tr('Soluciones para empresas','Business solutions')+' · Tomás Alcalde';
+document.querySelectorAll('[data-trans]').forEach((el,i)=>el.textContent=translations[i][l]);
+document.querySelectorAll('.lang button').forEach((el,i)=>{el.classList.toggle('on',i===l);el.setAttribute('aria-pressed',i===l)});
+$('choices').innerHTML=services.map((s,i)=>'<button class="choice" aria-controls="example" onclick="choose('+i+',true)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+s[0]+'"/></svg><span><strong>'+s[3+l][0]+'</strong><small>'+s[3+l][1]+'</small></span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>').join('');
+$('service').innerHTML=services.map((s,i)=>'<option value="'+i+'">'+s[3+l][0]+'</option>').join('');
+$('need').placeholder=tr('Por ejemplo, completar los datos de cada cotización.','For example, following up on missing quote details.');
+choose(idx,false);
+}
+$('service').onchange=e=>choose(+e.target.value,false);
+$('minutes').oninput=$('volume').oninput=()=>{services[idx][1]=$('volume').value;services[idx][2]=$('minutes').value;calc()};
+function message(){return tr('Hola, Tomás. Me interesa un diagnóstico inicial gratuito sobre ','Hi Tomás, I would like a free initial consultation about ')+services[idx][3+lang][0]+'.\n\n'+$('need').value.trim()}
+$('request').onsubmit=e=>{e.preventDefault();location.href='mailto:talcaldeg@gmail.com?subject='+encodeURIComponent(tr('Diagnóstico inicial','Initial consultation')+' · '+services[idx][3+lang][0])+'&body='+encodeURIComponent(message())};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(message());$('notice').firstElementChild.textContent=tr('Texto copiado. Escríbeme a talcaldeg@gmail.com','Text copied. Email me at talcaldeg@gmail.com')}catch{prompt(tr('Copia el mensaje','Copy the message'),message())}};
+language(0);
+</script></body></html>
+
