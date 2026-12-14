@@ -86,6 +86,12 @@ label{font-weight:600;font-size:14px}select,textarea{width:100%;background:var(-
 <div class="slider"><div><label for="volume" id="units"></label><input id="volume" type="range" min="1" max="300" value="60"><label for="minutes" id="duration"></label><input id="minutes" type="range" min="1" max="60" value="10"></div><div aria-live="polite"><div class="num" id="result"></div><p><span data-trans>de ahorro mensual estimado</span></p></div></div>
 <p class="fine"><span data-trans>Ejemplo ilustrativo. Ajusta las cantidades según tu operación. El cálculo multiplica el volumen mensual por los minutos ahorrados en cada tarea.</span></p>
 </div></div></section>
+<section id="arriendo"><div class="wrap"><div class="box">
+<p class="eyebrow" id="demoLabel">Demo interactiva</p>
+<h2 id="demoTitle">Arriendo de maquinaria</h2>
+<p id="demoText">Prueba cómo pasar de una consulta incompleta a una ficha comercial y una respuesta con las preguntas pendientes.</p>
+<a class="btn primary" id="demoLink" href="arriendo-maquinaria/">Probar la demo →</a>
+</div></div></section>
 <section id="caso"><div class="wrap"><h2><span data-trans>Un caso de mi experiencia en logística</span></h2>
 <div class="case box"><div><div class="num">10 → 2 h</div><p><span data-trans>de trabajo por ciclo</span></p></div><div><h3><span data-trans>Formalización de ventas de exportación</span></h3>
 <p><span data-trans>Rediseñé el proceso de ventas de exportación a Europa. Al integrar SAP con los sistemas internos, el equipo dejó de ingresar dos veces los mismos datos y redujo en un 80 % el tiempo de trabajo por ciclo.</span></p>
@@ -133,6 +139,10 @@ $('volume').value=s[1];$('minutes').value=s[2];calc();
 if(focus){$('example').focus({preventScroll:true});$('example').scrollIntoView({block:'center'})}
 }
 function language(l){
+$('demoLabel').textContent=l?'Interactive demo':'Demo interactiva';
+$('demoTitle').textContent=l?'Equipment rental':'Arriendo de maquinaria';
+$('demoText').textContent=l?'Turn an incomplete inquiry into a sales record and a reply asking for the missing details.':'Prueba cómo pasar de una consulta incompleta a una ficha comercial y una respuesta con las preguntas pendientes.';
+$('demoLink').textContent=l?'Try the demo in Spanish →':'Probar la demo →';
 lang=l;document.documentElement.lang=l?'en':'es';
 document.title=tr('Soluciones para empresas','Business solutions')+' · Tomás Alcalde';
 document.querySelectorAll('[data-trans]').forEach((el,i)=>el.textContent=translations[i][l]);

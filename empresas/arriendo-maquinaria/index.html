@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es-CL">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arriendo de maquinaria · Demo comercial de Tomás Alcalde</title>
+<meta name="description" content="Prueba cómo ordenar una consulta de arriendo, identificar datos pendientes y preparar una respuesta para el cliente.">
+<link rel="icon" href="../favicon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff4f6;color:#142b41;font:16px/1.5 system-ui,sans-serif}
+main,nav,.hero,footer{width:min(1090px,92%);margin:auto}
+header{background:#0f2036;color:white}
+nav,footer,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:17px 0;border-bottom:1px solid #304258;font-size:14px}
+a{color:#006c61;font-weight:650;text-underline-offset:4px}
+header a{color:#e1eff6;text-decoration:none}
+a:hover{text-decoration:underline}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:29px 0 36px}
+.hero svg{width:29%;max-height:152px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.045em;margin:9px 0 12px}
+.hero p{color:#c8d6e6;max-width:610px}
+.kicker{font-size:12px;font-weight:750;letter-spacing:1.6px;color:#55e2ca;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1.07fr;gap:20px;align-items:start;margin:25px 0}
+section,details{background:white;border:1px solid #d9e3e9;border-radius:16px;padding:24px;box-shadow:0 4px 12px #112c4510;min-width:0}
+h2,summary{font-size:19px;letter-spacing:-.025em;font-weight:700}
+h2{display:flex;gap:10px;align-items:center}
+i{font:700 14px/28px system-ui;background:#daf6ef;color:#00685e;text-align:center;width:28px;border-radius:9px}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid #c3d2dc;border-radius:8px;background:white;padding:10px 13px;max-width:100%}
+button,summary,select{cursor:pointer}
+button{font-size:14px;font-weight:650}
+button:hover{border-color:#008073;background:#eefaf8}
+button[aria-pressed=true],.primary{background:#006e63;color:white;border-color:#006e63}
+.primary:hover{background:#00534e}
+:focus-visible{outline:3px solid #2194dd;outline-offset:2px}
+.cases{display:flex;flex-wrap:wrap;gap:6px;margin:19px 0 12px}
+.cases button{padding:8px 11px}
+textarea{width:100%;resize:vertical;display:block;line-height:1.55;margin:10px 0 13px}
+#msg{background:#f5f9fb;min-height:147px}
+#reply{min-height:160px}
+small,.note,label{display:block;font-size:13px;color:#50677b}
+label{font-weight:650}
+.actions{justify-content:flex-start;margin:14px 0}
+hr{border:0;border-top:1px solid #e1e9ee;margin:21px 0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+input,select{width:100%;min-width:0;margin-top:4px;font-size:16px;padding:9px;font-weight:450;color:#132b40}
+input:placeholder-shown{background:#fff8ea;border-color:#dfb35e}
+input::placeholder{color:#89550b}
+#state{font-size:13px;font-weight:700;color:#87520b;background:#fff2d7;padding:5px 10px;border-radius:20px}
+#state.ok{background:#daf6ef;color:#00665a}
+#tip{margin-top:11px}
+details{margin-bottom:22px}
+.record{margin-top:15px;border-top:1px solid #dae6eb;padding-top:14px;overflow-wrap:anywhere}
+.record p{white-space:pre-line;font-size:14px;margin:10px 0}
+footer{padding:0 0 36px}
+footer p{font-weight:700}
+@media(max-width:800px){.hero svg{display:none}.grid{grid-template-columns:1fr;margin:16px 0;gap:16px}section,details{padding:17px}.hero{padding:24px 0}.cases button{font-size:13px;padding:8px}.fields{gap:9px}.row{gap:6px}nav{font-size:13px}#msg{min-height:175px}}
+@media(max-width:370px){.fields{grid-template-columns:1fr}}
+</style>
+<header>
+<nav><a href="../">← Tomás Alcalde</a><a href="mailto:talcaldeg@gmail.com?subject=Demo%20de%20arriendo%20de%20maquinaria">Contactar a Tomás ↗</a></nav>
+<div class="hero"><div><div class="kicker">Demo interactiva · Ventas</div>
+<h1>Arriendo de maquinaria</h1>
+<p>¿Qué falta para cotizar? Prueba una consulta de cliente y prepara una sola respuesta con las preguntas pendientes.</p></div>
+<svg viewBox="0 0 320 155" fill="none" stroke-linejoin="round" aria-hidden="true">
+<g stroke="#35506a"><path d="M5 139H315M20 131V15H302V131M20 64H302M20 113H302M91 15V131M231 15V131"/><path d="M35 64V30H76V64M55 30V43M247 64V30H286V64M266 30V43M247 113V80H286V113"/></g>
+<path d="M61 94L69 76H131L141 87H168V121H50V99Z" fill="#33d6bd"/>
+<path d="M86 77V27H138L157 88M76 27H143" stroke="#a9f4e6" stroke-width="6"/>
+<path d="M101 49L105 71H125M144 85L135 62M128 65L143 60" stroke="#7095ab" stroke-width="6"/>
+<path d="M173 12V123H266" stroke="#d6e6f3" stroke-width="6"/>
+<path d="M183 112H264" stroke="#b88c60" stroke-width="9"/>
+<path d="M188 104V51H259V104Z" fill="#ffbd60"/><path d="M216 51H231V72L223 68L216 72Z" fill="#ffdfaa"/>
+<path d="M54 100H89" stroke="#087e79" stroke-width="6"/>
+<g fill="#0f2036" stroke="#b6d2df" stroke-width="4"><circle cx="77" cy="122" r="15"/><circle cx="145" cy="118" r="19"/></g>
+<g fill="#7394a7"><circle cx="77" cy="122" r="5"/><circle cx="145" cy="118" r="7"/></g></svg></div>
+</header>
+<main>
+<div class="grid">
+<section>
+<h2><i>1</i>Consulta del cliente</h2>
+<div class="cases" id="cases"></div>
+<label for="msg">Edita el mensaje o elige otro ejemplo</label>
+<textarea id="msg" maxlength="900"></textarea>
+<div class="actions"><button class="primary" id="read">Ver ficha →</button><button id="reset">Restaurar ejemplo</button></div>
+<small>Usa datos ficticios. La demo reconoce algunas palabras y medidas mediante reglas simples. Revisa la ficha antes de usarla.</small>
+<hr>
+<div id="response"><div class="row"><h2><i>3</i>Respuesta sugerida</h2><button id="copy">Copiar texto</button></div>
+<textarea id="reply" aria-label="Respuesta editable" maxlength="1400"></textarea>
+<small id="notice" role="status">Puedes editar el texto. Nada se envía al cliente.</small></div>
+</section>
+<section id="sheet" tabindex="-1">
+<div class="row"><h2><i>2</i>Ficha comercial</h2><span id="state" role="status"></span></div>
+<p id="tip" class="note">Completa los campos destacados y revisa cómo cambia la respuesta.</p>
+<div class="fields"><label>Equipo<select id="machine"></select></label><label>Comuna o ciudad<input id="place" placeholder="Por confirmar" maxlength="65"></label></div>
+<div class="fields" id="fields"></div>
+<hr>
+<div class="row"><label for="date">Próximo contacto<input type="date" id="date"></label><button class="primary" id="save">Registrar oportunidad</button></div>
+<p class="note" id="saved" role="status"></p>
+</section>
+</div>
+<details id="log"><summary id="summary">Seguimiento comercial (0)</summary><small>Los registros duran hasta que recargues o cierres esta página. No se guardan en un servidor.</small><div id="entries"></div></details>
+</main>
+<footer><div><p>¿Qué le falta a tu equipo para cotizar?</p><small>Podemos revisar juntos una solicitud típica de tu negocio.</small></div><a href="mailto:talcaldeg@gmail.com?subject=Revisemos%20una%20solicitud%20de%20arriendo">Conversar con Tomás ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const examples=[
+['Grúa horquilla','Hola, necesito arrendar una grúa horquilla por 3 meses en Quilicura. Movemos pallets de 1.500 kg en una bodega. ¿Me pueden mandar un valor?',/horquilla|montacargas/i,'Peso máximo','el peso máximo de la carga','Altura de elevación','la altura de elevación','Lugar de uso','si se usará en interior o exterior'],
+['Plataforma','Buenas, buscamos una plataforma para trabajar a 12 m de altura en Pudahuel desde el 5 de enero. Es para mantenimiento en exterior. ¿Tienen disponibilidad?',/plataforma|alza ?hombre/i,'Altura de trabajo','la altura de trabajo','Carga total','el peso total de personas y herramientas','Lugar de uso','si se usará en interior o exterior'],
+['Excavadora','¿Cuánto sale una excavadora en Lampa por 2 semanas? Partimos el 8 de marzo. Tenemos que abrir zanjas de 2,5 m de profundidad en suelo arcilloso, con operador.',/excavadora/i,'Profundidad','la profundidad de excavación','Tipo de suelo','el tipo de suelo','Operador','si necesitan operador']
+];
+const option=(name,i)=>new Option(name,i);
+$('machine').add(option('Por confirmar',''));
+examples.forEach(([name],i)=>{
+ $('machine').add(option(name,i));
+ const b=document.createElement('button'); b.textContent=name;b.onclick=()=>load(i);$('cases').append(b);
+});
+let selected=0,missing=[],serial=0;
+function load(i){
+ selected=i;$('msg').value=examples[i][1];
+ Array.from($('cases').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ parse();
+}
+function fields(i,values=[]){
+ const e=examples[i];
+ $('fields').replaceChildren();
+ const labels=['Fecha de inicio','Duración'];
+ if(e) labels.push(e[3],e[5],e[7]);
+ labels.forEach((name,j)=>{
+ const l=document.createElement('label'),input=document.createElement('input');
+ l.textContent=name;input.placeholder='Por confirmar';input.maxLength=65;input.value=values[j]||'';input.oninput=update;l.append(input);$('fields').append(l);
+ });
+ update();
+}
+function parse(){
+ const s=$('msg').value;
+ const find=(r,n=0)=>s.match(r)?.[n]||'';
+ const i=examples.findIndex(e=>e[2].test(s));
+ $('machine').value=i<0?'':i;
+ $('place').value=find(/\ben\s+([a-záéíóúñ]+(?: [a-záéíóúñ]+){0,2}?)(?=[,.?!\n]|$| por | desde | para | el | durante )/i,1);
+ if(/^(una?|la|el|interior|exterior|suelo|bodega|terreno)\b/i.test($('place').value))$('place').value='';
+ const start=find(/\b\d{1,2} de (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?: de \d{4})?|\b\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?|\b(?:mañana|hoy)\b/i);
+ const duration=find(/\b(?:\d+|un|una|dos|tres|cuatro|seis)\s+(?:d[ií]as?|semanas?|mes(?:es)?|horas?|a[ñn]os?)\b/i);
+ const weight=find(/\d[\d.,]*\s*(?:kg|kilos?|toneladas?|ton|t)\b/i);
+ const height=find(/\d+(?:[.,]\d+)?\s*(?:m|metros?)\b/i);
+ const environment=find(/\b(?:interior|exterior|bodega|aire libre)\b/i);
+ const extras=[[weight,height,environment],[height,weight,environment],[height,find(/(?:suelo|terreno) (arcilloso|rocoso|arenoso|duro|blando|compacto)/i,1),find(/(?:con|sin) operador/i)]];
+ fields(i,[start,duration,...(extras[i]||[])]);
+}
+function update(){
+ const e=examples[$('machine').value];
+ const questions=['qué equipo necesitas','en qué comuna se usará','la fecha de inicio','el plazo de arriendo'];
+ if(e)questions.push(e[4],e[6],e[8]);
+ const inputs=[$('machine'),$('place'),...$('fields').querySelectorAll('input')];
+ missing=questions.filter((_,j)=>!inputs[j].value.trim());
+ $('state').textContent=missing.length?missing.length+(missing.length===1?' dato pendiente':' datos pendientes'):'Para revisión comercial';
+ $('state').classList.toggle('ok',!missing.length);
+ const list=new Intl.ListFormat('es').format(missing);
+ const intro='Hola, gracias por escribirnos'+(e?' sobre el arriendo de '+e[0].toLowerCase():'')+'.\n\n';
+ $('reply').value=intro+(missing.length?'Para preparar la cotización, ¿me podrías confirmar '+list+'?':'Con estos antecedentes podemos revisar los requisitos técnicos y la disponibilidad antes de cotizar.')+'\n\nQuedo atento. ¡Saludos!';
+ $('notice').textContent='Puedes editar el texto. Nada se envía al cliente.';
+ $('saved').textContent='';
+}
+$('machine').onchange=()=>fields($('machine').value,Array.from($('fields').querySelectorAll('input'),x=>x.value).slice(0,2));
+$('place').oninput=update;
+$('read').onclick=()=>{$('sheet').focus();$('sheet').scrollIntoView({block:'nearest'})};
+$('reset').onclick=()=>load(selected);
+$('msg').oninput=()=>{parse();$('notice').textContent='Ficha y respuesta actualizadas. Revisa los datos detectados.'};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('reply').value);$('notice').textContent='Texto copiado.'}
+ catch{$('reply').select();$('notice').textContent='Selecciona Copiar en tu dispositivo.'}
+};
+const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
+$('date').value=[tomorrow.getFullYear(),String(tomorrow.getMonth()+1).padStart(2,'0'),String(tomorrow.getDate()).padStart(2,'0')].join('-');
+$('save').onclick=()=>{
+ if(!$('machine').value){$('saved').textContent='Selecciona un equipo para registrar la oportunidad.';$('machine').focus();return}
+ if(!$('date').value){$('saved').textContent='Indica la fecha del próximo contacto.';return}
+ const row=document.createElement('div');row.className='record';
+ const title=document.createElement('strong'),p=document.createElement('p'),remove=document.createElement('button');
+ title.textContent='#'+(++serial)+' · '+examples[$('machine').value][0]+' · '+($('place').value||'Comuna pendiente')+' · Contactar el '+$('date').value.split('-').reverse().join('/');
+ p.textContent=(missing.length?'Solicitar '+new Intl.ListFormat('es').format(missing):'Revisar disponibilidad')+'\n'+Array.from($('fields').querySelectorAll('input')).filter(x=>x.value.trim()).map(x=>x.parentNode.firstChild.textContent+' · '+x.value).join(' / ')+'\n\n'+$('reply').value;
+ remove.textContent='Quitar registro';remove.onclick=()=>{row.remove();count();$('saved').textContent=''};
+ row.append(title,p,remove);$('entries').prepend(row);count();$('log').open=true;$('saved').textContent='Registrada en esta pestaña.';$('log').scrollIntoView({block:'start'});
+};
+function count(){$('summary').textContent='Seguimiento comercial ('+$('entries').childElementCount+')'}
+const mobile=matchMedia('(max-width:800px)');
+function layout(){
+ const left=document.querySelector('section');
+ left.querySelector('hr').hidden=mobile.matches;
+ if(mobile.matches){
+ $('response').style.marginTop='22px';
+ $('sheet').insertBefore($('response'),$('sheet').querySelector('hr'));
+ }else{
+ $('response').style.marginTop='';
+ left.append($('response'));
+ }
+}
+mobile.onchange=layout;layout();
+load(0);
+</script></html>
