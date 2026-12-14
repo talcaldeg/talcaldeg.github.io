@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>IG Maquinarias · Solicitud de arriendo | Demostración</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f6;color:#112c44;font:16px/1.45 "Segoe UI",Arial,sans-serif}
+main,header,footer{width:min(1060px,92%);margin:auto}header,footer,.row,nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:23px 0;border-bottom:1px solid #ccd6de}strong{font-size:21px;letter-spacing:-.6px}strong i{background:#ffbf38;color:#142e43;padding:4px 9px;border-radius:4px;margin-right:6px;font-weight:900}
+small,.tag{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:#43637b}
+nav{justify-content:flex-start;margin:24px 0 14px;gap:5px}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;font-weight:650;border:0;background:transparent;border-radius:8px;padding:11px 16px}button:hover{box-shadow:inset 0 0 0 2px #7494a9}button[aria-pressed=true],.primary{background:#12324e;color:white}nav button:last-child{margin-left:auto;color:#375e79}
+article{display:grid;grid-template-columns:1.2fr 1fr;background:white;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px #142c4210}
+section,aside{padding:clamp(22px,3vw,39px)}aside{background:#102c46;color:white;display:flex;flex-direction:column;justify-content:center;gap:18px}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,3vw,38px);line-height:1.1;letter-spacing:-1.5px;margin:9px 0 12px}h2{font-size:24px;letter-spacing:-.7px}p,footer{color:#526b7e}aside p,aside small{color:#bed3e4}aside small{color:#ffcb62}
+.item{margin-top:18px}.field{display:flex;align-items:center;gap:14px;margin-top:6px}.number{display:flex;align-items:center;border:1px solid #afbfcc;border-radius:8px;padding-right:14px;color:#45637a;flex:1;min-width:0}.number:focus-within{outline:2px solid #1684be}.number input{border:none;background:none;padding:9px 12px;min-width:0;width:100%;outline:none;font-size:19px;color:#122d46;font-weight:600}.number:has(:disabled){background:#edf1f3}.check{font-size:14px;cursor:pointer}input[type=checkbox]{accent-color:#135a87;vertical-align:middle;width:17px;height:17px}
+.primary,.gold{margin-top:22px;width:100%;padding:14px}.gold{background:#ffc449;color:#102c46;margin:0}svg{width:100%;display:block}.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid #ffffff40;padding-top:18px}.facts span{color:#c2d6e7;font-size:14px}.facts b{display:block;font-size:19px;color:white}footer{font-size:13px;padding:18px 0 30px}
+dl{margin:20px 0}dl div{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #dce5eb}dd{margin:0;font-weight:650;text-align:right}.pending{color:#934700}textarea{background:#fff;border:0;border-radius:9px;padding:18px;resize:vertical;width:100%;color:#18334a;font-size:15px;line-height:1.5}#status{font-size:14px}#sales aside{justify-content:flex-start}[hidden]{display:none!important}
+@media(max-width:760px){article{grid-template-columns:1fr}nav button{font-size:14px;padding:10px}nav{margin:14px 0}header{padding:16px 0}aside{gap:12px}svg{max-height:230px}.field{gap:6px}.check{font-size:13px}footer{gap:4px}}
+@media print{nav,button,#status,textarea{display:none!important}article{display:block;box-shadow:none}aside,aside p,aside small{background:white;color:#132e46}aside,section{padding:15px 0}#printText{display:block!important;white-space:pre-wrap}}
+</style>
+<header><strong><i>IG</i> Maquinarias</strong><small>Demostración · Datos ficticios</small></header>
+<main>
+<nav aria-label="Vistas"><button id="customer" aria-pressed="true">1 · Cliente</button><button id="seller" aria-pressed="false">2 · Ventas</button><button id="reset">↺ Reiniciar</button></nav>
+<article id="client">
+<section>
+<small>Arriendo a largo plazo</small>
+<h1>¿Qué grúa horquilla necesita?</h1>
+<p>Describa su operación en tres pasos, aunque todavía no conozca el modelo.</p>
+<form id="form">
+<div id="fields"></div>
+<button class="primary">Ver ficha de ventas →</button>
+</form></section>
+<aside>
+<small>Ejemplo · Bodega en Quilicura</small>
+<svg viewBox="0 0 400 250" role="img" aria-label="Esquema de una grúa horquilla junto a un rack de bodega">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#21415d"/></pattern>
+<g id="box"><rect width="75" height="47" rx="2" fill="#6488a6"/><path d="M37 0V47M0 36H75" stroke="#91aec6" stroke-width="3"/><path d="M-3 50h81" stroke="#ebaf46" stroke-width="5"/></g>
+<g id="wheel"><circle r="22" fill="#081d32" stroke="#8ca6bc" stroke-width="2"/><circle r="10" fill="#829bb2"/><circle r="5" fill="#28445c"/></g></defs>
+<rect width="400" height="250" fill="url(#grid)"/>
+<g stroke="#97b6cb" fill="none"><path d="M8 214H393M306 214V22M388 214V22M306 88H388M306 151H388" stroke-width="4"/>
+<path d="M288 22V212M282 22h12m-12 190h12M16 236H306M16 229v14m290-14v14" stroke-width="1.5"/></g>
+<use href="#box" x="310" y="33"/><use href="#box" x="310" y="96"/><use href="#box" x="310" y="159"/>
+<path d="M50 149L66 77H140L164 152" fill="#29516d" stroke="#b2cadb" stroke-width="7"/>
+<path d="M80 109l6 29h26M134 153l-9-29m-9 4 18-7" stroke="#0a2034" stroke-width="8" fill="none"/>
+<path d="M17 183v-40q0-10 12-10h45l20 23h42l9-16h33v48H29Z" fill="#ffbc36"/>
+<path d="M20 168h58l13 12H21" fill="#d88b18"/><text x="42" y="157" fill="#102c46" font-size="18" font-weight="900" font-style="italic">IG</text>
+<path d="M181 196V49h10v113h86" stroke="#b9cee0" stroke-width="6" fill="none"/><use href="#wheel" x="56" y="191"/><use href="#wheel" x="150" y="191"/>
+<rect x="199" y="104" width="75" height="53" rx="3" fill="#ffc954"/><path d="M236 104v53" stroke="#d89a21" stroke-width="8"/>
+<g font-size="14" text-anchor="middle" font-weight="700" fill="#102c46"><circle cx="236" cy="131" r="13" fill="white"/><text x="236" y="136">1</text><circle cx="288" cy="68" r="13" fill="white"/><text x="288" y="73">2</text><circle cx="161" cy="236" r="13" fill="white"/><text x="161" y="241">3</text></g></svg>
+<div class="facts" id="live" aria-live="polite"></div>
+<p>El equipo de IG revisaría estas medidas antes de proponer un modelo.</p>
+</aside></article>
+<article id="sales" hidden>
+<section><small>IG Maquinarias · Ficha comercial</small><h1 tabindex="-1" id="title">Arriendo de grúa horquilla</h1>
+<p>Camila Soto · Bodega de Quilicura<br>camila@example.com · Contacto ficticio</p>
+<dl id="summary"></dl>
+<h2 id="count"></h2><p id="next"></p>
+<div class="row" style="margin-top:18px"><button class="primary" style="width:auto;margin:0" id="edit">← Editar datos</button><button onclick="window.print()">Imprimir ficha</button></div>
+</section>
+<aside><small>Seguimiento comercial</small><h2><label for="reply">Respuesta sugerida</label></h2><p>Revise y ajuste el texto antes de copiarlo.</p>
+<textarea id="reply" rows="12"></textarea><div id="printText" hidden></div><button class="gold" id="copy">Copiar respuesta</button><span id="status" role="status"></span></aside>
+</article>
+</main>
+<footer><span>Prototipo de Tomás Alcalde para IG Maquinarias</span><span>Simulación local · No envía solicitudes ni calcula precios.</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+const data=[
+['¿Cuánto pesa la carga más pesada, incluido el pallet?','Carga máxima','kg','1800','el peso máximo con el pallet incluido'],
+['¿A qué altura está el nivel más alto del rack?','Altura del rack','m','5,5','la altura del nivel más alto del rack'],
+['¿Cuál es el ancho libre del pasillo más angosto?','Ancho libre','m','3,2','el ancho libre del pasillo más angosto']];
+data.forEach(([q,label,u,v],i)=>{
+$('fields').insertAdjacentHTML('beforeend','<div class="item"><label for="n'+i+'"><b>'+(i+1)+'. '+q+'</b></label><div class="field"><div class="number"><input required autocomplete="off" inputmode="decimal" maxlength="9" id="n'+i+'" value="'+v+'" aria-label="'+label+' en '+u+'">'+u+'</div><label class="check"><input type="checkbox" id="c'+i+'"> No lo sé</label></div></div>');
+});
+function values(){
+return data.map((d,i)=>{
+const n=$('n'+i),unknown=$('c'+i).checked;
+n.disabled=unknown;
+const s=n.value.trim(),x=Number(s.replace(',','.'));
+const ok=(i===0?/^\d+$/:/^\d+([.,]\d{1,2})?$/).test(s)&&x>0;
+n.setCustomValidity(unknown||ok?'':i===0?'Ingrese kilos enteros sin separador de miles. Ejemplo: 1800.':'Ingrese metros mayores que cero con hasta dos decimales. Ejemplo: 3,2.');
+return unknown?'Por confirmar':ok?x.toLocaleString('es-CL')+' '+d[2]:'Revisar dato';
+})}
+function live(){const v=values();$('live').innerHTML=data.map((d,i)=>'<span>'+d[1]+'<b>'+v[i]+'</b></span>').join('')+'<span>Plazo de ejemplo<b>24 meses</b></span>'}
+function show(sales){
+$('client').hidden=sales;$('sales').hidden=!sales;
+$('customer').setAttribute('aria-pressed',!sales);$('seller').setAttribute('aria-pressed',sales);
+window.scrollTo(0,0)}
+function render(){
+const v=values(),missing=data.filter((d,i)=>$('c'+i).checked).map(d=>d[4]);
+const list=new Intl.ListFormat('es').format(missing);
+$('summary').innerHTML=data.map((d,i)=>'<div><dt>'+d[1]+'</dt><dd class="'+($('c'+i).checked?'pending':'')+'">'+v[i]+'</dd></div>').join('')+'<div><dt>Plazo de ejemplo</dt><dd>24 meses</dd></div>';
+$('count').textContent=missing.length?(missing.length===1?'1 medida pendiente':missing.length+' medidas pendientes'):'3 de 3 medidas informadas';
+$('next').textContent=missing.length?'Pedir '+list+' antes de la revisión técnica.':'Validar las condiciones de operación con el cliente antes de elegir el equipo y cotizar.';
+const known=['una carga máxima de ','una altura de rack de ','un ancho libre de '].flatMap((l,i)=>$('c'+i).checked?[]:[l+v[i]]);
+$('reply').value='Hola, Camila:\n\nGracias por tu consulta por el arriendo de una grúa horquilla por 24 meses en Quilicura.'+(known.length?' En tu solicitud indicas '+new Intl.ListFormat('es').format(known)+'.':'')+'\n\n'+(missing.length?'¿Me puedes confirmar '+list+'? Si te acomoda más, podemos revisarlo por teléfono.':'¿La grúa se usará solo dentro de la bodega o también en el patio? ¿Cuántas horas al día trabajará?')+'\n\nCon esos antecedentes podremos evaluar qué equipo se ajusta a tu operación.\n\nSaludos,\nEquipo de IG Maquinarias';
+$('status').textContent='';show(true);$('title').focus({preventScroll:true})}
+$('form').oninput=live;$('form').onsubmit=e=>{e.preventDefault();render()};
+$('seller').onclick=()=>{if($('sales').hidden)$('form').requestSubmit()};
+$('customer').onclick=$('edit').onclick=()=>show(false);
+$('reset').onclick=()=>{$('form').reset();live();show(false)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('reply').value);$('status').textContent='Respuesta copiada.'}catch{$('reply').select();$('status').textContent='Texto seleccionado. Use la opción Copiar de su dispositivo.'}};
+window.onbeforeprint=()=>$('printText').textContent=$('reply').value;
+live();
+</script></html>
