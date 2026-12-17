@@ -3985,18 +3985,19 @@ function build(){
  contact(0,0,9400,4200);
  b(steel,0,85,0,W,160,D,6);
  for(let i=0;i<16;i++)b(material([0xd5b28d,0xdfc29e,0xdab994][i%3],0),0,175,-1125+150*i,5890,25,149,1);
- if(!open)b(panel,0,H-58,0,W-100,95,D-100);
+ if(!open)b(panel,0,H-58,0,W-220,95,D-210);
  for(const t of signs){
  const low=cut&&t===1,ht=low?235:H;
- if(!low)b(steel,0,H-65,t*(Z-54),W,130,108);
+ if(!low)b(steel,0,H-65,t*(Z-54),W-260,130,108);
  for(const u of signs){
  b(steel,u*(X-65),ht/2,t*(Z-65),130,ht,130,6);
  if(!low)for(const y of [72,H-65])b(dark,u*(X-65),y,t*Z,72,46,5,2)
  }
- const side=cut?650:H-180;
+ // Los paneles y sus nervaduras terminan bajo la viga de coronación.
+ const side=cut?650:H-180-130;
  b(panel,t*(X-62),180+side/2,0,92,side,D-250);
  for(let j=-7;j<=7;j++)b(panel,t*(X-15),180+side/2,j*143,30,side,74,5);
- if(!cut)b(steel,t*(X-57),H-65,0,114,130,D);
+ if(!cut)b(steel,t*(X-57),H-65,0,114,130,D-260);
  b(white,t*(X-115),180+side/2,0,15,side,D-252);
  }
  function wall(x1,x2,y1,y2,t){
