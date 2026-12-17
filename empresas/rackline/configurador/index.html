@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Rack selectivo · Configurador 3D para Rackline</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d46;font:14px/1.4 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,.row,nav,label,.bar,.stats{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{background:#102840;color:white;padding:0 24px;height:64px}header strong{font-size:19px}header svg{width:32px;margin-right:5px}
+button,input,select{color:inherit;font:inherit;background:white;border:1px solid #ced9e3;border-radius:7px;padding:8px 11px}
+button{cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}button:hover,button:focus-visible{border-color:#008c83;color:#007268}button[aria-pressed=true],.cta{background:#00786e;color:white;border-color:#00786e}.cta:hover{color:white;background:#00675e}header button{background:#203e5a;border-color:#486179}header button:hover{color:white}
+main{display:grid;grid-template-columns:324px 1fr;height:calc(100dvh - 64px)}aside{overflow:auto;padding:22px;border-right:1px solid #d3dfe8}
+h1{font-size:23px;letter-spacing:-.6px;margin:0}h2,summary{font-weight:650;font-size:15px;margin:0 0 14px}small,p,.hint{font-size:12px;color:#536a80}p{margin:6px 0 0}section,details{margin-top:17px;border-top:1px solid #e0e7ec;padding-top:16px}label{margin:10px 0;font-size:13px}input[type=number],select{width:98px;padding:6px 8px;font-weight:600}input:invalid{border-color:#ce4c22}input[type=checkbox]{accent-color:#00786e;width:18px;height:18px}summary{cursor:pointer}details select{width:133px}
+#reset{color:#00786e;border:none;padding:0}article{min-width:0;display:flex;flex-direction:column;background:#f1f5f8}
+.bar{padding:12px 18px;flex-wrap:wrap}nav{gap:5px}#stage{position:relative;flex:1;min-height:300px;overflow:hidden;background:radial-gradient(ellipse,#fff 5%,#f1f5f8 73%)}canvas{position:absolute;width:100%;height:100%;display:block;cursor:grab}canvas:active{cursor:grabbing}#dims{pointer-events:none}
+.tools{position:absolute;right:16px;bottom:12px;display:grid;gap:5px}.tools button{font-size:18px;width:38px;padding:5px}
+.hint{text-align:center;padding:9px 0 15px}.stats{background:white;padding:16px 5%;border-top:1px solid #d9e3eb}.stats b{display:block;font-size:20px}.stats small{display:block}
+#warning:not(:empty){padding:9px;color:#8b3c0b;background:#fff0da;border-radius:6px;font-size:13px;margin-top:8px}
+body.full aside,body.full .stats{display:none}body.full main{grid-template-columns:1fr}
+@media(max-width:980px){main{grid-template-columns:285px 1fr}aside{padding:16px}.bar{justify-content:center;padding:7px}button{padding:7px 8px}.stats{padding:12px}.stats b{font-size:17px}}
+@media(max-width:730px){header{height:55px;padding:0 9px}header strong{font-size:15px}header svg{width:21px;margin:0}button{font-size:12px}main{display:flex;flex-direction:column;height:auto}article{order:-1;height:69dvh;min-height:490px}aside{overflow:visible}body.full article{height:calc(100dvh - 55px)}.stats small{font-size:11px}.hint{font-size:11px}.tools{right:5px}.tools button{width:31px}.stats{gap:4px}.stats b{font-size:15px}}
+dialog{border:0;border-radius:12px;width:min(94vw,920px);color:inherit}dialog::backdrop{background:#102840aa}dialog img{display:block;max-width:100%;max-height:68vh;margin:10px auto}dialog a{padding:9px 14px;border-radius:7px;font-weight:600;text-decoration:none}
+@media(pointer:coarse){.hint{font-size:0}.hint:after{content:"Gire con un dedo · Acerque o desplace con dos";font-size:12px}}
+</style>
+<header><div class="row"><svg viewBox="0 0 34 34" fill="none" stroke-width="3"><path stroke="#ffa54c" d="M2 9h30M2 20h30M2 30h30"/><path stroke="white" d="M3 2v31M17 2v31M31 2v31"/></svg><strong>Para Rackline</strong></div><nav><button id="present">Presentar</button><button class="cta" id="png">Exportar PNG</button></nav></header>
+<main><aside>
+<div class="row"><h1>Rack selectivo</h1><button id="reset">Restablecer</button></div><p>Configurador 3D · Módulo individual</p>
+<section><h2>Dimensiones en mm</h2><div id="size"></div><p>La luz es la distancia libre entre puntales.</p></section>
+<section><h2>Distribución</h2><div id="levels"></div>
+<label>Incluir posiciones en piso<input id="floor" type="checkbox" checked></label>
+<label>Mostrar carga<input id="load" type="checkbox"></label>
+<div id="cargo"></div><p id="pitch"></p></section>
+<details open><summary>Perfiles y terminaciones</summary>
+<label>Puntal<select id="post"><option>90</option><option>100</option><option>120</option></select></label>
+<label>Alto de viga<select id="beam"><option>100</option><option selected>120</option><option>150</option></select></label>
+<label>Bastidor<select id="color"><option value="#17518a">Azul</option><option value="#344453">Grafito</option><option value="#aebcc8">Galvanizado</option></select></label>
+<label>Vigas<select id="finish"><option value="#f14a0c">Naranja</option><option value="#c92c18">Rojo</option><option value="#f2ab16">Amarillo</option></select></label>
+</details>
+<section><small>Prototipo comercial · Geometría referencial. No valida resistencia, anclajes ni montaje.</small></section>
+</aside>
+<article><div class="bar"><nav id="views"><button data-v="iso">3D</button><button data-v="front">Frente</button><button data-v="side">Lateral</button><button data-v="top">Planta</button></nav>
+<nav id="details"><button data-v="joint">Conexión</button><button data-v="base">Base</button><button id="measure" aria-pressed="true">Cotas</button></nav></div>
+<div id="warning" role="alert"></div><div id="stage"><canvas id="model" aria-label="Rack selectivo tridimensional"></canvas><canvas id="dims"></canvas>
+<div class="tools"><button id="plus" aria-label="Acercar">+</button><button id="minus" aria-label="Alejar">−</button><button id="fit" aria-label="Encuadrar" title="Encuadrar">⛶</button></div></div>
+<div class="hint">Arrastre para girar · Rueda para acercar · Botón derecho para desplazar</div>
+<div class="stats" id="stats"></div></article></main>
+<dialog id="preview"><div class="row"><strong>Vista previa</strong><button id="close">Cerrar</button></div><img id="output" alt="Imagen exportada del rack"><div class="row"><small>También puede guardar la imagen con el botón derecho o manteniéndola presionada.</small><a id="download" class="cta" download>Guardar PNG</a></div></dialog>
+<script src="three.min.js"></script><script src="rack.js"></script></html>
