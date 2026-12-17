@@ -220,7 +220,6 @@ function frame(key){
 function draw(){
  if(!ready)return;
  camera.updateProjectionMatrix();
- ground.visible=Math.abs(camera.position.y-controls.target.y)<32500;
  renderer.render(scene,camera);
  const cv=$('dims'),ctx=cv.getContext('2d');
  ctx.setTransform(cv.width/w,0,0,cv.height/h,0,0);ctx.clearRect(0,0,w,h);
