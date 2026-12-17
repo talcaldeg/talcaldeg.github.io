@@ -1,0 +1,209 @@
+﻿<!doctype html>
+<html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bodega · Simulador de almacenaje</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:#142d46;font:14px/1.42 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}header{background:#102840;color:white}header>div,main{max-width:1560px;margin:auto;padding:0 3vw}.row,header>div,.brand,nav,.tools,.legend{display:flex;align-items:center;gap:10px}.row,header>div{justify-content:space-between}header>div{min-height:68px}.brand{font-size:20px;font-weight:650;letter-spacing:-.4px}.brand small{border-left:1px solid #537089;padding-left:14px;color:#c5d5e4;font-weight:400;font-size:14px;letter-spacing:0}.brand svg{width:34px}button,input,select{font:inherit;color:inherit;border:1px solid #cfdae5;border-radius:7px;background:white;padding:8px 10px;min-width:0}button,select{cursor:pointer}button{font-weight:600}button:hover,select:hover{border-color:#008077;color:#006e65}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus,select:focus{outline:2px solid #1a9b91;outline-offset:1px}header button{background:transparent;border-color:#536980;color:white}header button:hover{background:#254661;color:white}.cta,.cta:hover{background:#ffad54;border-color:#ffad54;color:#102840}button svg{vertical-align:-3px;margin-right:6px;width:17px;height:17px}main{padding-bottom:30px}.title{margin:21px 0 17px}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.1vw,33px);letter-spacing:-1px}h2{font-size:17px;letter-spacing:-.3px}h3{font-size:14px}.muted,small,.legend,footer{color:#536b80;font-size:13px}.work{display:grid;grid-template-columns:298px minmax(0,1fr);gap:18px;align-items:start}.panel{background:white;border:1px solid #dae3eb;border-radius:14px;box-shadow:0 3px 7px #223e5c04;overflow:hidden}aside>div,details{padding:15px 18px;border-bottom:1px solid #e4eaf0}aside>div:last-child,details:last-child{border:0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}.triple{grid-template-columns:repeat(3,minmax(0,1fr))}label{display:block;font-size:13px;color:#42596e}label input,label select{display:block;margin-top:5px;width:100%;font-size:15px;font-weight:600;color:#173753;padding:7px 8px}input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}input:invalid{border-color:#bc471d;background:#fff5f0}.span{grid-column:1/-1}.link{border:0;color:#00766d;padding:3px;background:transparent;font-size:13px}.tag{color:#925016;background:#fff1db;font-size:12px;border-radius:5px;padding:4px 8px;font-weight:600}summary{cursor:pointer;font-weight:600}details p,aside p{margin-top:9px}.stats{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;border-bottom:1px solid #dce5ed}.stats>div{padding:15px 20px}.stats>div+div{border-left:1px solid #e0e7ef}.stats b{display:block;font-size:30px;letter-spacing:-1px;line-height:1.28}.stats>div:first-child{background:#e6f6f3;color:#006a63}.stats span{font-weight:600;font-size:13px}.stats small{display:block;font-size:12px}.bad{color:#ac4613!important}.good{color:#007268}.viewport{background:radial-gradient(ellipse at center,#fff,#f4f8fb);position:relative}.toolbar{padding:14px 17px 0;flex-wrap:wrap}.seg{display:flex;gap:2px;background:#e7edf3;border-radius:9px;padding:3px}.seg button{border:0;background:transparent;color:#506579;padding:6px 13px;font-size:13px}.seg button[aria-pressed=true]{background:white;color:#13374c;box-shadow:0 1px 4px #12263820}.tools button{font-size:13px;padding:6px 10px}.tools{gap:6px;flex-wrap:wrap}canvas{display:block;width:100%;height:clamp(315px,43vh,590px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.hint{text-align:center;color:#526b81;font-size:13px;padding:0 12px 13px}.legend{flex-wrap:wrap;gap:16px;padding:12px 18px;border-top:1px solid #e1e9ef}.legend i{display:inline-block;width:11px;height:11px;background:var(--c);border-radius:2px;margin-right:6px}.compare{margin-top:15px;padding:16px 18px}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.options button{font-weight:400;text-align:left;padding:10px 12px}.options button[aria-pressed=true]{border-color:#07877d;background:#f0fbf9;box-shadow:inset 0 0 0 1px #07877d}.options b{font-size:19px}.options small{display:block}.track{height:5px;background:#e2eaf1;margin:7px 0;border-radius:4px}.track div{height:100%;background:#6488a8;border-radius:4px}button[aria-pressed=true] .track div{background:#07877d}#warn{padding:12px 16px;background:#fff3dc;color:#82400f}footer{padding:16px 0}dialog{color:inherit;border:none;border-radius:16px;max-width:min(600px,94vw);padding:25px}dialog::backdrop{background:#10284088}dialog p{margin:13px 0}#paper{display:none}body.full aside,body.full .title,body.full .compare,body.full footer{display:none}body.full .work{display:block;margin-top:12px}body.full canvas{height:calc(100dvh - 355px);min-height:280px}
+@media(max-width:1080px){.work{grid-template-columns:265px minmax(0,1fr);gap:12px}.stats>div{padding:12px}.stats b{font-size:25px}.options{gap:5px}.options button{padding:7px}.options .row{flex-wrap:wrap;gap:1px}.brand small{display:none}main,header>div{padding-inline:14px}}
+@media(max-width:850px){.work{display:flex;flex-direction:column}.work>*{width:100%}aside{order:2}.title,header>div{flex-wrap:wrap}.title{margin:14px 0}header>div{padding-block:10px}.brand{font-size:17px}nav{gap:5px;flex-wrap:wrap}nav button{padding:7px;font-size:13px}canvas{height:330px}input,select,label input{font-size:16px}}
+@media(max-width:580px){.stats{grid-template-columns:1fr 1fr}.stats>div{padding:9px 12px}.stats>div:nth-child(-n+2){border-bottom:1px solid #dce5ed}.toolbar{padding:10px 10px 0}.options{grid-template-columns:1fr}.legend{gap:8px;font-size:12px}.compare{padding:13px}.compare>.row{flex-wrap:wrap}canvas{height:270px}main,header>div{padding-inline:9px}.title select{width:100%}.brand{width:100%}.brand small{display:block;font-size:12px}.brand svg{width:25px}.tools{gap:4px}.tools button{padding:6px}.row{gap:5px}}
+@page{size:A4;margin:14mm}
+@media print{body{background:white;font-size:11pt}body>*:not(#paper){display:none!important}#paper{display:block}#paper img{width:100%;max-height:90mm;object-fit:contain}#paper p{margin:8px 0}#paper h2{margin-top:12px;border-bottom:1px solid #bac9d6;padding-bottom:5px}#paper h1{font-size:24pt}#paper .good{font-size:17pt}#paper{overflow-wrap:anywhere}}
+.triple label{display:flex;flex-direction:column;justify-content:space-between}.stats b{overflow-wrap:anywhere}.legend:has(#notice:empty) #notice{display:none}
+@media(max-width:850px){.title:after{content:"";display:none}footer{flex-wrap:wrap}.title .muted{font-size:12px}}
+.jump{display:none}@media(max-width:850px){.jump{display:block;text-align:center;padding:10px;color:#006e65;font-weight:600}body.full .jump{display:none}} </style>
+<header><div><div class="brand"><svg viewBox="0 0 34 34" fill="none" stroke-width="3"><path stroke="#ffa54c" d="M2 9h30M2 20h30M2 30h30"/><path stroke="white" d="M3 2v31M17 2v31M31 2v31"/></svg>Rack selectivo <small>Estudio preliminar</small></div>
+<nav><button id="present">Presentar</button><button id="save">Guardar caso</button><button class="cta" id="pdf"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>Ficha PDF</button></nav></div></header>
+<main>
+<div class="row title"><div><h1>Simulador de almacenaje</h1><p class="muted">Rack selectivo · Capacidad geométrica estimada</p></div>
+<select id="preset" aria-label="Ejemplos de bodega"><option>Ejemplo 01 · Bodega de 450 m²</option><option>Ejemplo 02 · Bodega de 960 m²</option><option>Ejemplo 03 · Bodega de 216 m²</option><option disabled>Configuración personalizada</option></select></div>
+<div class="work" id="results">
+<aside class="panel" id="inputs"><a class="jump" href="#results">↑ Ver resultado</a>
+<div class="row"><h2>Parámetros</h2><button class="link" id="reset">Restablecer</button></div>
+<div><h3>Dimensiones de bodega</h3><div class="fields triple" id="dims"></div><div class="fields" id="space"></div></div>
+<div><h3>Distribución de racks</h3><div class="fields" id="layout"><label class="span">Sentido de las filas<select id="axis"><option>Paralelas al largo</option><option>Paralelas al ancho</option></select></label></div>
+<p class="muted" id="level"></p></div>
+<div><h3>Demanda</h3><div class="fields" id="stock"></div></div>
+<details id="advanced"><summary>Medidas del módulo y holguras</summary><div class="fields" id="module"></div><p class="muted">El módulo incluye postes y holguras horizontales. La profundidad corresponde a una fila con carga.</p></details>
+<details><summary>Referencia del proyecto</summary><label>Nombre para la ficha<input id="project" maxlength="65" placeholder="Ej. Bodega central"></label></details>
+<div><span class="tag">Supuestos ilustrativos</span><p class="muted">Validar con el equipo técnico antes de cotizar.</p><button class="link" id="how">Ver cálculo y límites →</button></div>
+</aside>
+<div>
+<div class="panel">
+<a class="jump" href="#inputs">Editar parámetros ↓</a><div class="stats" aria-live="polite" id="stats"></div><div id="warn" role="alert" hidden></div>
+<div class="viewport"><div class="row toolbar"><div class="seg"><button id="iso">Vista 3D</button><button id="top">Planta</button></div><div class="tools"><button id="rotate">Girar filas</button>
+<button id="load">Ocultar carga</button><button id="undo" hidden>Reponer todos</button><button id="minus" aria-label="Alejar">−</button><button id="plus" aria-label="Acercar">+</button><button id="fit">Encuadrar</button></div></div>
+<canvas id="view" aria-label="Distribución esquemática de racks y pasillos"></canvas><div class="hint" id="hint"></div></div>
+<div class="legend"><span><i style="--c:#24648d"></i>Racks</span><span><i style="--c:#ecc189"></i>Carga</span><span><i style="--c:#c4d4e2"></i>Pasillos</span><span><i style="--c:#63c3b7"></i>Recepción</span><span id="removed"></span></div>
+</div>
+<div class="panel compare"><div class="row"><h2>Comparar anchos de pasillo</h2><small>Seleccione un escenario para verlo</small></div><div id="opts" class="options"></div><p class="muted" id="compnote" style="margin-top:10px"></p></div>
+</div></div>
+<footer class="row"><span>Tomás Alcalde · Consultor independiente</span><span>Demostración comercial · Sujeta a revisión técnica</span></footer></main>
+<dialog id="info"><div class="row"><h2>Cómo se estima la capacidad</h2><button onclick="this.closest('dialog').close()">Cerrar</button></div><div id="explain"></div></dialog>
+<div id="paper"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), fmt=n=>Number(n.toFixed(3)).toLocaleString('es-CL'), press=(id,b)=>$(id).setAttribute('aria-pressed',b);
+const def=[
+['dims','L','Largo (m)',30,3,150],['dims','W','Ancho (m)',15,3,100],['dims','H','Alto útil (m)',7,1,25],
+['space','front','Recepción (m)',4,0,50],['space','edge','Perímetro (m)',1,0,10],
+['layout','aisle','Pasillo (m)',3.5,1,8],['layout','height','Pallet cargado (m)',1.5,.4,4],
+['stock','goal','Pallets a almacenar · opcional',260,1,999999,1],
+['module','bay','Largo (m)',2.8,1,6],['module','dep','Profundidad (m)',1.2,.6,3],['module','slots','Pallets por nivel',2,1,5,1],['module','gap','Entre espaldas (m)',.3,0,2],['module','step','Viga y holgura (m)',.25,.05,1],['module','roof','Reserva superior (m)',.25,0,5],['module','limit','Máximo de niveles, incluido el piso',4,1,12,1]];
+for(let [group,id,name,v,min,max,int] of def) $(group).insertAdjacentHTML('beforeend','<label class="'+(id==='goal'||id==='limit'?'span':'')+'">'+name+'<input type="number" id="'+id+'" min="'+min+'" max="'+max+'" step="'+(int?1:.01)+'" '+(id==='goal'?'placeholder="Sin meta"':'required')+'></label>');
+const presets=[{}, {L:40,W:24,H:9,front:5,aisle:3.2,limit:5,goal:650},{L:18,W:12,H:5,front:3,aisle:3,height:1.3,goal:130}];
+let d,g,base=3.5,blocks=new Set(),plan=false,loaded=true,angle=-.38,tilt=.59,zoom=1,dx=0,dy=0,drag,hit=[],valid=true,selected=0;
+const cv=$('view'),ctx=cv.getContext('2d');
+function model(a,excluded=blocks){
+ const {L,W,H,axis,front,edge,bay,dep,gap,height,step,roof,limit,slots}=d,X=axis?W:L,Y=axis?L:W;
+ const fl=x=>Math.max(0,Math.floor(x+1e-8)),n=fl((X-2*edge-front)/bay),levels=Math.min(limit,fl((H-roof+step)/(height+step))),free=Y-2*edge;
+ let pairs=fl((free+gap)/(2*dep+a+gap)),single=free+1e-8>=pairs*(2*dep+a+gap)+dep+a;
+ let used=pairs*(2*dep+a+gap)-(pairs?gap:0)+(single?dep+a+(pairs?gap:0):0),y=edge+(free-used)/2,rows=[],paths=[];
+ for(let i=0;i<pairs;i++){rows.push(y);paths.push(y+dep);rows.push(y+dep+a);y+=2*dep+a+gap}
+ if(single){rows.push(y);paths.push(y+dep)}
+ let count=n*rows.length-excluded.size,cap=count*levels*slots;
+ return {a,X,Y,n,levels,rows,paths,count,cap,start:edge+front,end:edge+front+n*bay};
+}
+function init(k,s){
+ selected=k;let data=s||presets[k];for(let [,id,,v] of def)$(id).value=data[id]??v;
+ $('axis').selectedIndex=data.axis||0;$('project').value=data.project||'';if(s&&s.goal===0)$('goal').value='';base=data.base||+$('aisle').value;blocks=new Set(data.blocks||[]);$('preset').selectedIndex=s?3:k;plan=false;loaded=true;center();update()
+}
+function center(){angle=-.38;tilt=.59;zoom=1;dx=dy=0}
+function update(){
+ let err='';d={axis:$('axis').selectedIndex};
+ for(let [,id,label,,min,max,int] of def){let el=$(id);if(!el.validity.valid&&!err){err=label+' debe estar entre '+fmt(min)+' y '+fmt(max)+(int?' en números enteros.':' con hasta dos decimales.');if(el.closest('details'))$('advanced').open=true}d[id]=+el.value}
+ if(!err&&(d.front+2*d.edge>=(d.axis?d.W:d.L)||2*d.edge>=(d.axis?d.L:d.W)))err='La recepción y el perímetro agotan el espacio disponible.';
+ valid=!err;
+ for(let id of ['save','pdf','how','present','rotate'])$(id).disabled=!valid;
+ $('warn').hidden=false;$('warn').textContent=err;
+ if(!valid){for(let id of ['stats','opts','hint','level','compnote','removed'])$(id).replaceChildren();ctx.clearRect(0,0,cv.width,cv.height);return}
+ g=model(d.aisle);let {cap,levels,count,n,rows,paths}=g,diff=cap-d.goal;
+ $('warn').hidden=!!cap;$('warn').textContent=!levels?'La altura disponible no admite un nivel.':!count&&blocks.size?'Todos los módulos están excluidos.':'No cabe un módulo con su pasillo. Revise las medidas.';
+ function stat(title,num,desc,cl=''){return '<div><span>'+title+'</span><b class="'+cl+'">'+num+'</b><small>'+desc+'</small></div>'}
+ $('stats').innerHTML=stat('Posiciones',fmt(cap),fmt(count)+' módulos activos')+stat('Superficie',fmt(d.L*d.W)+' m²',fmt(d.L)+' × '+fmt(d.W)+' m')+stat('Niveles',levels,rows.length+' filas · '+paths.length+' pasillos')+stat(d.goal?'Saldo vs. meta':'Por nivel',d.goal?(diff>0?'+':'')+fmt(diff):fmt(count*d.slots),d.goal?(diff<0?'Faltan posiciones':diff?'Posiciones libres':'Meta exacta'):'Posiciones',d.goal?(diff<0?'bad':'good'):'');
+ $('level').textContent=n+' módulos por fila · '+levels+' niveles incluido el piso.';
+ $('removed').textContent=blocks.size?blocks.size+' módulos excluidos':'';
+ let widths=[base-0.5,base,base+0.5];if(base<1.5)widths=[base,base+.5,base+1];if(base>7.5)widths=[base-1,base-.5,base];
+ let all=widths.map(a=>model(a,Math.abs(a-d.aisle)<1e-7?blocks:new Set())),max=Math.max(1,...all.map(m=>m.cap));
+ $('opts').innerHTML=all.map(m=>'<button aria-pressed="'+(Math.abs(m.a-d.aisle)<1e-7)+'"><div class="row"><strong>'+fmt(m.a)+' m</strong><b>'+fmt(m.cap)+'</b></div><div class="track"><div style="width:'+100*m.cap/max+'%"></div></div><small>'+m.rows.length+' filas · '+m.paths.length+' pasillos</small></button>').join('');
+ [...$('opts').children].forEach((b,i)=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')return;$('aisle').value=+widths[i].toFixed(2);change('scenario')});
+ $('compnote').textContent='Posiciones estimadas. Validar el pasillo con la grúa real.'+(blocks.size?' Solo el caso activo incluye exclusiones.':'');
+ press('iso',!plan);press('top',plan);$('load').hidden=plan;$('undo').hidden=!plan||!blocks.size;$('load').textContent=loaded?'Ocultar carga':'Mostrar carga';
+ $('hint').textContent=plan?'Toque un módulo para excluirlo o reponerlo. Arrastre para desplazar.':'Arrastre para girar · Mayús + arrastre para desplazar · Use Planta para excluir módulos';
+ $('explain').innerHTML=description();draw()
+}
+function description(){return '<p><b>'+g.count+' módulos × '+d.slots+' pallets × '+g.levels+' niveles = '+fmt(g.cap)+' posiciones.</b></p><p>Filas paralelas al '+(d.axis?'ancho':'largo')+'. Se reservan '+fmt(d.edge)+' m en cada borde y una franja de recepción de '+fmt(d.front)+' m al inicio de las filas. Al cambiar el sentido también cambia el acceso.</p><p>Cada pasillo de '+fmt(d.aisle)+' m atiende dos filas enfrentadas o una última fila simple. Separación entre espaldas de '+fmt(d.gap)+' m. Módulos de '+fmt(d.bay)+' × '+fmt(d.dep)+' m con '+d.slots+' posiciones por nivel. Se excluyen '+blocks.size+' módulos completos.</p><p>Altura de carga de '+fmt(d.height)+' m más '+fmt(d.step)+' m entre cargas para viga y holgura. Reserva superior de '+fmt(d.roof)+' m. Máximo de '+d.limit+' niveles, incluido el piso.</p><p>Modelo rectangular sin optimización global. Los módulos excluidos descuentan capacidad, sin comprobar circulación. Validar dimensiones y peso del pallet, grúa, alcance, maniobras, pilares, accesos, evacuación, protección contra incendios y cálculo estructural. No apto para montaje ni cotización definitiva.</p>'}
+function draw(print=false){
+ if(!valid||!g)return;
+ const c=ctx,w=print?1120:cv.clientWidth,h=print?470:cv.clientHeight,r=print?2:Math.min(2,devicePixelRatio||1);
+ cv.width=w*r;cv.height=h*r;c.scale(r,r);hit=[];
+ let {X,Y,n,start,end,rows,paths,levels}=g,{bay:B,dep:D,height:H,step,slots:S,front,edge}=d,P=H+step,Z=Math.max(0,levels*P-step);
+ const A=plan?0:angle,u=Math.cos(A),v=Math.sin(A),t=plan?1:Math.sin(tilt),z=plan?0:Math.cos(tilt),sx=X*Math.abs(u)+Y*Math.abs(v),sy=(Y*Math.abs(u)+X*Math.abs(v))*t+Z*z;
+ const sc=Math.min((w-64)/sx,(h-48)/sy)*zoom;
+ function pt(x,y,l=0){x-=X/2;y-=Y/2;return [w/2+dx+(x*u-y*v)*sc,h/2+dy+((x*v+y*u)*t+(Z/2-l)*z)*sc]}
+ function poly(a,color,line,width=1){c.beginPath();for(let p of a)c.lineTo(...p);if(color){c.closePath();c.fillStyle=color;c.fill()}if(line){c.strokeStyle=line;c.lineWidth=width;c.stroke()}}
+ function rect(x,y,b,f,l,col,line){poly([pt(x,y,l),pt(x+b,y,l),pt(x+b,y+f,l),pt(x,y+f,l)],col,line)}
+ function stroke(x,y,l,a,b,j,col,k){poly([pt(x,y,l),pt(a,b,j)],null,col,k)}
+ function label(str,x,y,col='#38576c',size=12,rot=0){c.save();c.translate(x,y);c.rotate(rot);c.font='600 '+size+'px Segoe UI,Arial';c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(str,0,0);c.restore()}
+ function box(x,y,b,f,l,q,top,side,face){
+ let a=v>=0?x+b:x,e=u>=0?y+f:y;
+ poly([pt(a,y,l),pt(a,y+f,l),pt(a,y+f,l+q),pt(a,y,l+q)],side);
+ poly([pt(x,e,l),pt(x+b,e,l),pt(x+b,e,l+q),pt(x,e,l+q)],face);
+ rect(x,y,b,f,l+q,top)
+ }
+ c.shadowColor='#11365728';c.shadowBlur=13;c.shadowOffsetY=6;rect(0,0,X,Y,0,'#e6eef4');c.shadowColor='transparent';
+ box(0,0,X,Y,-.17,.17,'#f0f4f8','#879faf','#afc2d1');
+ for(let x=1;x<X;x++)stroke(x,0,0,x,Y,0,'#dbe4ec',.6);
+ for(let y=1;y<Y;y++)stroke(0,y,0,X,y,0,'#dbe4ec',.6);
+ rect(0,0,X,Y,0,'#ffffff01','#819bae');
+ for(let y of paths){
+ rect(start,y,X-edge-start,d.aisle,0,'#d6e2eb');
+ c.setLineDash([5,5]);stroke(start,y+d.aisle/2,0,X-edge,y+d.aisle/2,0,'white',1.6);c.setLineDash([]);
+ if(plan&&sc*d.aisle>17&&sc*(X-edge-start)>65)label(fmt(d.aisle)+' m',...pt((start+X-edge)/2,y+d.aisle/2),'#4a6379',11)
+ }
+ if(front){rect(edge,edge,front,Y-2*edge,0,'#a5dfd6','#41ab9e');
+ for(let k=.5;k<Y-edge*2;k+=.55){let a=Math.min(front,k);stroke(edge,edge+k,0,edge+a,edge+k-a,0,'#79cbbf',.9)}
+ if(plan&&sc*front>18&&sc*(Y-edge*2)*Math.hypot(v,u*t)>95)label('RECEPCIÓN',...pt(edge+front/2,Y/2),'#125e5b',11,Math.atan2(-u*t,v)+(u<0?Math.PI:0))}
+ const simple=n*rows.length*levels*S>4200||sc<5;
+ for(let ri=0;ri<rows.length;ri++)for(let bi=0;bi<n;bi++){
+ let j=u>=0?ri:rows.length-1-ri,i=v>=0?bi:n-1-bi,key=j+'-'+i,x=start+i*B,y=rows[j],off=blocks.has(key);
+ if(plan){
+ let [a,b]=pt(x,y);hit.push({a,b,w:B*sc,h:D*sc,key});
+ rect(x,y,B,D,0,off?'#ffe4dc':'#1d587f','#f2f7fb');
+ if(off){stroke(x,y,0,x+B,y+D,0,'#cf6346',2);stroke(x+B,y,0,x,y+D,0,'#cf6346',2)}
+ else for(let k=0;k<S;k++)rect(x+(k+.09)*B/S,y+D*.14,B/S*.82,D*.72,0,'#edc18a');
+ continue}
+ if(off||!levels){rect(x,y,B,D,0,'#facac3','#ce7251');continue}
+ rect(x+.08,y+.09,B,D,0,'#304c6230');
+ if(simple&&!loaded){for(let a of [x,x+B])stroke(a,y,0,a,y,Z,'#265478',.8);for(let k=0;k<levels;k++)stroke(x,y,k*P,x+B,y,k*P,'#da752b',.7);continue}
+ if(simple&&loaded){box(x,y,B*.98,D,0,Z,'#568bb0','#174668','#24618c');for(let k=1;k<levels;k++)stroke(x,y+(u>0?D:0),k*P,x+B,y+(u>0?D:0),k*P,'#ffa34c',.8);continue}
+ const frontY=y+(u>=0?D:0),back=y+(u>=0?0:D),endX=x+(v>=0?B:0),pole=Math.max(1,sc*.085);
+ for(let a of [x,x+B])stroke(a,back,0,a,back,Z,'#22557c',pole);
+ for(let k=0;k<levels;k++){
+ let l=k*P;
+ stroke(x,back,l,x+B,back,l,'#ba5c27',Math.max(1,sc*.13));
+ if(loaded)for(let p=0;p<S;p++){
+ let m=v>=0?p:S-1-p,px=x+(m+.08)*B/S,py=y+D*.075,pb=B/S*.84,pd=D*.85;
+ let alt=(i*11+j*3+m*7+k)%5;
+ box(px,py,pb,pd,l,H*.09,'#c09560','#815832','#966d40');
+ box(px,py,pb,pd,l+H*.09,H*.91,alt?'#f5d5a6':'#eed09e',alt?'#bc8953':'#b47c47',alt?'#deb175':'#d6a266');
+ rect(px+pb*.43,py,pb*.14,pd,l+H,'#ffebc7');
+ if(sc>12){let f=py+(u>=0?pd:0);stroke(px+pb*.5,f,l+H*.1,px+pb*.5,f,l+H,'#c8955c',.7);stroke(px+pb*.08,f,l+H*.7,px+pb*.31,f,l+H*.7,'#fff6e5',Math.max(.8,sc*.1))}
+ }
+ stroke(x,frontY,l+.025,x+B,frontY,l+.025,'#f38731',Math.max(1.3,sc*.135));
+ stroke(endX,y,l,endX,y+D,l,'#23567e',pole*.65);
+ stroke(endX,y+(k%2?D:0),l,endX,y+(k%2?0:D),l+H,'#2e6387',pole*.58)
+ }
+ for(let a of [x,x+B])stroke(a,frontY,0,a,frontY,Z,'#11456c',pole);
+ stroke(endX,back,0,endX,back,Z,'#174e75',pole);stroke(endX,y,Z,endX,y+D,Z,'#22648e',pole)
+ }
+ function dim(a,b,str){
+ let x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,R=Math.atan2(b[1]-a[1],b[0]-a[0]),len=Math.hypot(b[1]-a[1],b[0]-a[0]);
+ if(len<48)return;
+ c.save();c.translate(x,y);c.rotate(R);c.translate(0,13);poly([[-len/2,-3],[-len/2,3],[-len/2,0],[len/2,0],[len/2,3],[len/2,-3]],null,'#859eb1',1);
+ c.fillStyle='#f4f8fb';c.fillRect(-24,-8,48,16);label(str,0,0,'#3b576e',12,Math.cos(R)<0?Math.PI:0);c.restore()}
+ if(u>=0)dim(pt(0,Y),pt(X,Y),fmt(X)+' m');else dim(pt(X,0),pt(0,0),fmt(X)+' m');
+ if(v>=0)dim(pt(X,0),pt(X,Y),fmt(Y)+' m');else dim(pt(0,Y),pt(0,0),fmt(Y)+' m')
+}
+function change(id){
+ if(['L','W','front','edge','bay','dep','gap','aisle','scenario','axis'].includes(id)){
+ if(blocks.size){blocks.clear();$('notice').textContent='Se reiniciaron las exclusiones al cambiar la distribución.';setTimeout(()=>$('notice').textContent='',5000)}
+ center()
+ }
+ if(id==='aisle'&&$('aisle').validity.valid)base=+$('aisle').value;
+ $('preset').selectedIndex=3;update()
+}
+$('removed').insertAdjacentHTML('afterend','<span id="notice" role="status"></span>');
+for(let [,id] of def)$(id).oninput=()=>change(id);
+$('rotate').onclick=()=>{$('axis').selectedIndex=1-$('axis').selectedIndex;change('axis')};
+$('axis').onchange=()=>change('axis');$('preset').onchange=e=>init(e.target.selectedIndex);
+$('reset').onclick=()=>init(selected);$('how').onclick=()=>$('info').showModal();
+$('iso').onclick=()=>{plan=false;center();update()};$('top').onclick=()=>{plan=true;center();update()};
+$('load').onclick=()=>{loaded=!loaded;update()};$('undo').onclick=()=>{blocks.clear();update()};
+$('fit').onclick=()=>{center();draw()};$('plus').onclick=()=>{zoom=Math.min(5,zoom*1.24);draw()};$('minus').onclick=()=>{zoom=Math.max(.55,zoom/1.24);draw()};
+$('present').onclick=()=>{let full=document.body.classList.toggle('full');$('present').textContent=full?'Salir de presentación':'Presentar';window.scrollTo(0,0);draw()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('full'))$('present').click()});
+cv.onpointerdown=e=>{if(!valid)return;cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,angle,tilt,dx,dy,pan:plan||e.shiftKey}};
+cv.onpointermove=e=>{if(!drag)return;let x=e.clientX-drag.x,y=e.clientY-drag.y;if(Math.abs(x)+Math.abs(y)<4&&!drag.moved)return;drag.moved=true;
+ if(drag.pan){dx=drag.dx+x;dy=drag.dy+y}else{angle=drag.angle+x*.009;tilt=Math.min(1.48,Math.max(.12,drag.tilt+y*.006))}draw()};
+cv.onpointercancel=()=>drag=null;
+cv.onpointerup=e=>{if(drag&&!drag.moved&&plan){let m=hit.find(o=>e.offsetX>=o.a&&e.offsetX<o.a+o.w&&e.offsetY>=o.b&&e.offsetY<o.b+o.h);if(m){if(blocks.has(m.key))blocks.delete(m.key);else blocks.add(m.key);change('exclude')}}drag=null};
+new ResizeObserver(()=>draw()).observe(cv);
+function paper(){
+ if(!valid){$('paper').textContent='Revise los datos antes de imprimir.';return}
+ let prev=[plan,zoom,dx,dy];plan=true;zoom=1;dx=dy=0;draw(true);let src=cv.toDataURL();[plan,zoom,dx,dy]=prev;draw();
+ $('paper').innerHTML='<div class="row"><b>ESTUDIO PRELIMINAR</b><span>'+new Date().toLocaleDateString('es-CL')+'</span></div><h1 id="pname"></h1><p class="good">'+fmt(g.cap)+' posiciones estimadas'+(d.goal?' · Meta de '+fmt(d.goal)+' · '+(g.cap>=d.goal?'Excedente de ':'Déficit de ')+fmt(Math.abs(g.cap-d.goal)):'')+'</p><p>Bodega de '+fmt(d.L)+' × '+fmt(d.W)+' m · Altura libre de '+fmt(d.H)+' m · Rack selectivo</p><img alt="Planta" src="'+src+'"><p>Recepción en verde · Módulos excluidos en rojo · '+g.rows.length+' filas de '+g.n+' módulos · '+g.paths.length+' pasillos</p><h2>Distribución y supuestos</h2>'+description()+'<h2>Tomás Alcalde · Consultor independiente</h2><p>Estudio preliminar de almacenaje · talcaldeg.github.io/empresas/</p>';
+ $('pname').textContent=$('project').value.trim()||'Simulación de almacenaje';
+}
+window.onbeforeprint=paper;$('pdf').onclick=()=>{paper();window.print()};
+$('save').onclick=()=>{
+ let root=document.documentElement.cloneNode(true);root.querySelector('#paper').replaceChildren();root.querySelector('body').className='';root.querySelector('#present').textContent='Presentar';
+ for(let id of ['dims','space','module','stock','opts','stats','explain'])root.querySelector('#'+id).replaceChildren();
+ root.querySelectorAll('#layout label:not(.span),#notice').forEach(el=>el.remove());
+ root.querySelector('#seed').textContent=JSON.stringify({...d,base,blocks:[...blocks],project:$('project').value,selected}).replaceAll('<','\\u003c');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>'+root.outerHTML],{type:'text/html;charset=utf-8'}));a.download='Bodega-'+d.L+'x'+d.W+'-'+g.cap+'-posiciones.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+window.addEventListener('DOMContentLoaded',()=>{let seed=JSON.parse($('seed').textContent);init(seed?.selected||0,seed)});
+</script><script id="seed" type="application/json">null</script></html>
+
+
